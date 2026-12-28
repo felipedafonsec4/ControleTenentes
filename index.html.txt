@@ -1,0 +1,92 @@
+Formulário HTML para planilha Google
+
+Formulário com três campos: Nick, Horário e Print (link da imagem). Os dados caem numa planilha Google através de um Apps Script.
+
+Parte 1: Preparar a planilha e o script
+
+1. Crie uma planilha nova no Google Planilhas.
+2. Na linha 1, escreva nas colunas A, B, C e D: Data do envio, Nick, Horário, Print.
+3. No menu, clique em Extensões e depois em Apps Script.
+4. Apague o que estiver lá e cole o código abaixo.
+
+function doPost(e) {
+  var planilha = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var dados = e.parameter;
+  planilha.appendRow([
+    new Date(),
+    dados.nick || '',
+    dados.horario || '',
+    dados.print || ''
+  ]);
+  return ContentService.createTextOutput('ok');
+}
+
+5. Clique em Implantar, depois em Nova implantação.
+6. Em tipo, escolha App da Web.
+7. Em Executar como, deixe Eu (seu e-mail).
+8. Em Quem pode acessar, escolha Qualquer pessoa.
+9. Clique em Implantar, autorize o acesso e copie o URL do app da Web que aparecer.
+
+Parte 2: O HTML
+
+Salve o código abaixo num arquivo chamado formulario.html e troque COLE_AQUI_O_URL pelo URL que você copiou no passo 9.
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro de Subalternos</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f2f2f2; display: flex; justify-content: center; padding: 30px; }
+    form { background: #fff; padding: 24px; border-radius: 8px; width: 100%; max-width: 400px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    h2 { margin-top: 0; }
+    label { display: block; margin-top: 14px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 6px; box-sizing: border-box; }
+    button { margin-top: 20px; width: 100%; padding: 10px; background: #1a73e8; color: #fff; border: 0; border-radius: 4px; font-size: 16px; cursor: pointer; }
+    #msg { margin-top: 14px; text-align: center; }
+  </style>
+</head>
+<body>
+  <form id="form">
+    <h2>Cadastro de Subalternos</h2>
+
+    <label for="nick">Nick</label>
+    <input type="text" id="nick" name="nick" required>
+
+    <label for="horario">Horário</label>
+    <input type="text" id="horario" name="horario" placeholder="Ex: 20:30" required>
+
+    <label for="print">Print (link da imagem)</label>
+    <input type="url" id="print" name="print" placeholder="https://..." required>
+
+    <button type="submit">Enviar</button>
+    <div id="msg"></div>
+  </form>
+
+  <script>
+    var URL_SCRIPT = 'COLE_AQUI_O_URL';
+    var form = document.getElementById('form');
+    var msg = document.getElementById('msg');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.textContent = 'Enviando...';
+      fetch(URL_SCRIPT, { method: 'POST', mode: 'no-cors', body: new FormData(form) })
+        .then(function () {
+          msg.textContent = 'Enviado com sucesso!';
+          form.reset();
+        })
+        .catch(function () {
+          msg.textContent = 'Erro ao enviar. Tente de novo.';
+        });
+    });
+  </script>
+</body>
+</html>
+
+Observações
+
+- Se você mudar o código do script depois, precisa criar uma nova implantação (ou gerenciar a existente) para a mudança valer.
+- Como o envio usa no-cors, a página sempre mostra sucesso. Confira a planilha na primeira vez para ter certeza de que a linha entrou.
+- O arquivo HTML pode ser aberto direto no navegador ou hospedado em qualquer site.
