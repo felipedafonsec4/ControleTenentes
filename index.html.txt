@@ -29,7 +29,7 @@ function doPost(e) {
 
 Parte 2: O HTML
 
-Salve o código abaixo num arquivo chamado formulario.html e troque COLE_AQUI_O_URL pelo URL que você copiou no passo 9.
+Salve o código abaixo num arquivo chamado formulario.html e troque "https://script.google.com/macros/s/AKfycbxi-7FuomrCyxS2nFUkRG89szfIMHKwUkdqO968bIbq2V9uvrO-WgBPluFwhD0PG0Bu3A/exec" pelo URL que você copiou no passo 9.
 
 <!DOCTYPE html>
 <html lang="pt-BR">
